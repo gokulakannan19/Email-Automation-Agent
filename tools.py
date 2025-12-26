@@ -1,8 +1,9 @@
+from dotenv import load_dotenv
 from agents import function_tool
 import os
 import sendgrid
 from sendgrid.helpers.mail import Mail, Email, To, Content
-from agentsservice import (
+from agentservice import (
     BusyAgent,
     FriendlyAgent,
     HumurousAgent,
@@ -10,6 +11,8 @@ from agentsservice import (
     SubjectWriterAgent,
     HtmlConvertorAgent
 )
+
+load_dotenv(override=True)
 
 professional_agent_tool = ProfessionalAgent.professional_agent.as_tool(tool_name="professional_email_agent_tool", tool_description="Use this tool to compose professional and well-structured emails based on the user's requirements.")
 humurous_agent_tool = HumurousAgent.humurous_agent.as_tool(tool_name="humurous_email_agent_tool", tool_description="Use this tool to compose humorous and engaging emails based on the user's requirements.")

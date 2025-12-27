@@ -10,6 +10,6 @@ Address the recipient appropriately and include a kind closing statement.
 
 friendly_agent = Agent(
     name="Friendly Email Agent",
-    instructins=instructions,
-    model="gpt-40-mini"
+    instructions=instructions,
+    model="gpt-4o-mini"
 )

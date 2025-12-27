@@ -6,7 +6,7 @@ from sendgrid.helpers.mail import Mail, Email, To, Content
 from agentservice import (
     BusyAgent,
     FriendlyAgent,
-    HumurousAgent,
+    HumorousAgent,
     ProfessionalAgent,
     SubjectWriterAgent,
     HtmlConvertorAgent
@@ -15,15 +15,15 @@ from agentservice import (
 load_dotenv(override=True)
 
 professional_agent_tool = ProfessionalAgent.professional_agent.as_tool(tool_name="professional_email_agent_tool", tool_description="Use this tool to compose professional and well-structured emails based on the user's requirements.")
-humurous_agent_tool = HumurousAgent.humurous_agent.as_tool(tool_name="humurous_email_agent_tool", tool_description="Use this tool to compose humorous and engaging emails based on the user's requirements.")
+humorous_agent_tool = HumorousAgent.humorous_agent.as_tool(tool_name="humorous_email_agent_tool", tool_description="Use this tool to compose humorous and engaging emails based on the user's requirements.")
 friendly_agent_tool = FriendlyAgent.friendly_agent.as_tool(tool_name="friendly_email_agent_tool", tool_description="Use this tool to compose friendly and warm emails based on the user's requirements.")
 busy_agent_tool = BusyAgent.busy_agent.as_tool(tool_name="busy_email_agent_tool", tool_description="Use this tool to compose busy and concise emails based on the user's requirements.")
 
-email_agent_tools = [professional_agent_tool, humurous_agent_tool, friendly_agent_tool, busy_agent_tool]
-
+email_agent_tools = [professional_agent_tool, humorous_agent_tool, friendly_agent_tool, busy_agent_tool]
 
 @function_tool
 def send_html_email_via_sendgrid(to_email: str, subject: str, html_content: str) -> str:
+    print(f"Sending email to: {to_email} with subject: {subject}")
     """
     Send an HTML email using SendGrid API.
 
